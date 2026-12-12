@@ -1,0 +1,649 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lost &amp; Found Management System</title>
+  <meta name="description" content="Report missing belongings, discover recovered items, and reconnect with what matters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="static/css/styles.css">
+  <script
+  src="https://www.tuqlas.com/chatbot.js"
+  data-key="tq_live_310176a74e5c2d6c44366f86a4bb4c78c5585e3f"
+  data-api="https://www.tuqlas.com"
+  defer
+></script>
+</head> 
+<body>
+  <!-- ==================== PUBLIC HOMEPAGE ==================== -->
+  <div id="site-home" class="site-home">
+    <header class="site-header" id="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="#home" data-scroll="home" aria-label="Lost and Found home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+          </span>
+          <span class="brand-name">Lost <span class="brand-accent">&amp;</span> Found</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#home" class="nav-link active" data-scroll="home">Home</a></li>
+            <li><a href="#how-it-works" class="nav-link" data-scroll="how-it-works">How It Works</a></li>
+            <li><a href="#about" class="nav-link" data-scroll="about">About Us</a></li>
+          </ul>
+          <div class="nav-auth">
+            <button type="button" class="btn ghost nav-btn" id="nav-signin">Sign In</button>
+            <button type="button" class="btn nav-btn nav-btn-primary" id="nav-signup">Sign Up</button>
+            <div class="nav-notif-wrap" id="nav-notif-wrap" hidden>
+              <button type="button" class="nav-notif-btn" id="nav-notif-btn" aria-label="Notifications" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <span class="nav-notif-badge" id="nav-notif-badge" hidden>0</span>
+              </button>
+              <div class="nav-notif-panel" id="nav-notif-panel" hidden>
+                <div class="nav-notif-header">
+                  <span class="nav-notif-title">Notifications</span>
+                  <button type="button" class="nav-notif-markall" id="nav-notif-markall">Mark all read</button>
+                </div>
+                <div class="nav-notif-list" id="nav-notif-list" role="list"></div>
+                <p class="nav-notif-empty" id="nav-notif-empty" hidden>No notifications yet.</p>
+              </div>
+            </div>
+            <button type="button" class="btn ghost nav-btn portal-logout" id="nav-logout" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              Log out
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home" class="hero" aria-label="Homepage hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="static/images/hero-campus1.jpg" alt="" class="hero-bg-img" fetchpriority="high">
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Campus Lost &amp; Found Management</p>
+          <h1 class="hero-title">Lost Something? <span class="hero-title-accent">Let's Help You Find It.</span></h1>
+          <p class="hero-desc">A centralized Lost and Found platform where you can report missing belongings, discover recovered items, and reconnect with what matters.</p>
+          <p class="hero-note">
+            <span class="hero-note-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </span>
+            <span>Your lost belongings might already be waiting for you.</span>
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn hero-btn-primary" id="hero-report-lost">Report Lost Item</button>
+            <button type="button" class="btn ghost hero-btn-secondary" id="hero-report-found">Report Found Item</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-shell" id="browse">
+        <form class="search-card" id="search-form" role="search" aria-label="Search lost and found items">
+          <div class="search-field">
+            <label class="search-label" for="search-status">Item Status</label>
+            <div class="select-wrap">
+              <select id="search-status" class="search-input">
+                <option value="all">All Items</option>
+                <option value="lost">Lost Items</option>
+                <option value="found">Found Items</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-divider" aria-hidden="true"></div>
+          <div class="search-field">
+            <label class="search-label" for="search-category">Item Category</label>
+            <div class="select-wrap">
+              <select id="search-category" class="search-input">
+                <option value="all">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="bags-wallets">Bags and Wallets</option>
+                <option value="documents-ids">Documents and IDs</option>
+                <option value="clothing">Clothing</option>
+                <option value="accessories">Accessories</option>
+                <option value="school-supplies">School Supplies</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-divider" aria-hidden="true"></div>
+          <div class="search-field">
+            <label class="search-label" for="search-location">Location</label>
+            <div class="select-wrap">
+              <select id="search-location" class="search-input">
+                <option value="all">All Locations</option>
+                <option value="campus-buildings">Campus Buildings</option>
+                <option value="classrooms">Classrooms</option>
+                <option value="library">Library</option>
+                <option value="cafeteria">Cafeteria</option>
+                <option value="gymnasium">Gymnasium</option>
+                <option value="parking">Parking Area</option>
+                <option value="other-campus">Other Campus Areas</option>
+              </select>
+            </div>
+          </div>
+          <div class="search-action">
+            <button type="submit" class="btn search-btn" id="search-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
+              <span>Find Items</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <!-- ==================== SEARCH RESULTS ==================== -->
+    <section class="section section-results" id="results-section" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <p class="section-eyebrow">Featured Items</p>
+            <h2 id="results-title" class="section-title">Lost &amp; Found Items</h2>
+            <p class="section-sub">Browse featured lost and found items. Use the arrows to explore, and hover over a photo to zoom in.</p>
+          </div>
+          <p class="results-count" id="results-count" aria-live="polite">0 items</p>
+        </div>
+        <div id="results-list" class="results-grid" aria-label="Featured lost and found items carousel">
+          <!-- Results rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUICK REPORTING ACTIONS ==================== -->
+    <section class="section section-actions" id="report-actions" aria-labelledby="actions-title">
+      <div class="container">
+        <div class="section-head-center">
+          <p class="section-eyebrow">Quick Actions</p>
+          <h2 id="actions-title" class="section-title">Report an Item</h2>
+          <p class="section-sub">Help reunite lost belongings with their owners by filing a report.</p>
+        </div>
+        <div class="action-cards">
+          <article class="action-card">
+            <div class="action-icon action-icon-lost" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line><path d="M8.5 9a2.5 2.5 0 1 1 4.2 1.8c-.9.8-1.7 1.4-1.7 2.7"></path><line x1="11" y1="16" x2="11.01" y2="16"></line></svg>
+            </div>
+            <h3 class="action-title">Report Lost Item</h3>
+            <p class="action-desc">Report something you've lost and let others help you find it.</p>
+            <button type="button" class="btn action-btn" id="action-report-lost">Report Lost Item</button>
+          </article>
+          <article class="action-card">
+            <div class="action-icon action-icon-found" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"></path><path d="M12 8v5"></path><path d="M9.5 10.5 12 13l2.5-2.5"></path></svg>
+            </div>
+            <h3 class="action-title">Report Found Item</h3>
+            <p class="action-desc">Found something? Submit a report to help return it to its owner.</p>
+            <button type="button" class="btn action-btn" id="action-report-found">Report Found Item</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="section section-how" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head-center">
+          <p class="section-eyebrow">Simple Process</p>
+          <h2 id="how-title" class="section-title">How It Works</h2>
+          <p class="section-sub">Three easy steps to report, find, and recover items.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Report an Item</h3>
+            <p>Submit a lost or found report with details like category, location, date, and a photo.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Search &amp; Match</h3>
+            <p>Browse reported items using filters to quickly find possible matches.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Reconnect</h3>
+            <p>Coordinate through the Lost &amp; Found office to verify ownership and return the item.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section class="section section-about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="section-eyebrow">About Us</p>
+          <h2 id="about-title" class="section-title">A central place for lost &amp; found</h2>
+          <p class="section-sub about-text">This Lost and Found Management System helps students and staff report missing belongings, post found items, and track report status in one organized place. By keeping reports clear and searchable, we make it easier to reconnect people with what matters.</p>
+          <ul class="about-points">
+            <li><span class="about-check" aria-hidden="true">&#10003;</span><span>Easy reporting for lost and found items</span></li>
+            <li><span class="about-check" aria-hidden="true">&#10003;</span><span>Searchable records by status, category, and location</span></li>
+            <li><span class="about-check" aria-hidden="true">&#10003;</span><span>Status tracking and reference IDs for follow-up</span></li>
+          </ul>
+        </div>
+        <div class="about-panel">
+          <div class="about-panel-inner">
+            <p class="about-panel-label">Need help?</p>
+            <h3>Visit the Lost &amp; Found Office</h3>
+            <p>Bring a valid ID and your report reference number when claiming an item.</p>
+            <div class="about-panel-note">
+              <span class="about-panel-note-icon" aria-hidden="true">!</span>
+              <span>Reports are saved to the school database. Sign in to file and track your own reports.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">Lost <span class="brand-accent">&amp;</span> Found</p>
+          <p class="footer-copy">Lost and Found Management System. Helping you reconnect with what matters.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home" data-scroll="home">Home</a>
+          <a href="#browse" data-filter-link="all">Browse Items</a>
+          <a href="#how-it-works" data-scroll="how-it-works">How It Works</a>
+          <a href="#about" data-scroll="about">About Us</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Lost and Found Management System. Demo project.</p>
+      </div>
+    </footer>
+  </div>
+  <!-- ==================== AUTH MODAL (Sign In / Sign Up) ==================== -->
+  <div class="modal" id="auth-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="auth-backdrop"></div>
+    <div class="modal-dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="auth-hero">
+        <span class="auth-hero-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+        </span>
+        <div class="auth-hero-copy">
+          <p class="auth-hero-title">Lost <span>&amp;</span> Found</p>
+          <p class="auth-hero-sub">Campus account access</p>
+        </div>
+        <span class="auth-secure">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          Secure
+        </span>
+      </div>
+      <button type="button" class="modal-close auth-close" id="auth-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="auth-body">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button type="button" class="auth-tab active" role="tab" aria-selected="true" aria-controls="auth-panel-signin" id="auth-tab-signin" data-auth-tab="signin">Sign In</button>
+          <button type="button" class="auth-tab" role="tab" aria-selected="false" aria-controls="auth-panel-signup" id="auth-tab-signup" data-auth-tab="signup">Sign Up</button>
+        </div>
+
+        <div class="auth-panel" id="auth-panel-signin" role="tabpanel" aria-labelledby="auth-tab-signin">
+          <p class="eyebrow auth-eyebrow">Welcome back</p>
+          <h2 id="auth-title" class="modal-title auth-title-large">Welcome back</h2>
+          <p class="sub">Use your student number to report items and track your reports.</p>
+          <form id="form" novalidate onsubmit="return false">
+            <div class="field">
+              <label for="sn">Student number</label>
+              <div class="auth-input">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M15 8h3"></path><path d="M15 12h3"></path><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"></path></svg>
+                </span>
+                <input id="sn" type="text" autocomplete="username" inputmode="numeric" placeholder="" maxlength="10">
+              </div>
+            </div>
+            <div class="field">
+              <label for="pw">Password</label>
+              <div class="inp auth-input">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1"></circle></svg>
+                </span>
+                <input id="pw" type="password" autocomplete="current-password">
+                <button type="button" class="toggle" id="tg" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            <div class="row auth-row">
+              <label class="check"><input type="checkbox" id="rm"> <span>Remember my student number</span></label>
+            </div>
+            <div class="err" id="err" role="alert" aria-live="assertive"></div>
+            <button class="btn auth-submit" type="submit" id="login-btn">Sign In</button>
+          </form>
+        </div>
+
+        <div class="auth-panel" id="auth-panel-signup" role="tabpanel" aria-labelledby="auth-tab-signup" hidden>
+          <p class="eyebrow auth-eyebrow">Create an account</p>
+          <h2 class="modal-title">Sign up</h2>
+          <p class="sub">Create an account to report and track lost and found items.</p>
+          <div class="signup-demo-note">
+            <div class="signup-demo-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            </div>
+            <div>
+              <p class="signup-demo-title">Student registration</p>
+              <p class="signup-demo-text">Use your official student number. You'll be signed in automatically after creating your account.</p>
+            </div>
+          </div>
+          <form id="signup-form" novalidate onsubmit="return false">
+            <div class="field">
+              <label for="su-name">Full name</label>
+              <div class="auth-input">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </span>
+                <input id="su-name" type="text" placeholder="" autocomplete="name">
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-id">Student number</label>
+              <div class="auth-input">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M15 8h3"></path><path d="M15 12h3"></path><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"></path></svg>
+                </span>
+                <input id="su-id" type="text" placeholder="" maxlength="10" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-pw">Password</label>
+              <div class="auth-input">
+                <span class="auth-input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1"></circle></svg>
+                </span>
+                <input id="su-pw" type="password" placeholder="Create a password" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="err" id="signup-err" role="alert" aria-live="assertive"></div>
+            <button class="btn auth-submit" type="submit" id="signup-btn">Create Account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <button type="button" class="link-btn" id="switch-to-signin">Sign in</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REPORT DETAILS MODAL ==================== -->
+  <div class="modal" id="report-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="report-modal-backdrop"></div>
+    <div class="modal-dialog report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <button type="button" class="modal-close" id="report-modal-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="report-dialog-inner" id="report-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MATCH DETAILS MODAL ==================== -->
+  <div class="modal" id="match-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="match-backdrop"></div>
+    <div class="modal-dialog match-dialog" role="dialog" aria-modal="true" aria-labelledby="match-title">
+      <button type="button" class="modal-close match-close" id="match-close" aria-label="Close match details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="match-dialog-inner">
+        <p class="eyebrow auth-eyebrow">Potential match</p>
+        <h2 class="modal-title match-title" id="match-title">Match details</h2>
+        <p class="match-sub" id="match-subtitle">Compare the reports below.</p>
+        <div class="match-meta-row">
+          <span class="match-score-chip" id="match-score-chip">—</span>
+          <span class="match-reasons" id="match-reasons"></span>
+        </div>
+        <div class="match-grid" id="match-grid">
+          <!-- rendered by JS -->
+        </div>
+        <p class="match-note">This is a potential match only. Please verify details before taking any action. Do not share private contact information outside official channels unless appropriate.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGOUT CONFIRMATION ==================== -->
+  <div class="modal" id="logout-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="logout-backdrop"></div>
+    <div class="modal-dialog confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="logout-title" aria-describedby="logout-desc">
+      <div class="confirm-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </div>
+      <h2 class="confirm-title" id="logout-title">Are you sure you want to log out?</h2>
+      <p class="confirm-text" id="logout-desc">You'll need to sign in again to report items or view your reports.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn ghost" id="logout-cancel">Stay signed in</button>
+        <button type="button" class="btn confirm-logout" id="logout-confirm">Yes, log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STUDENT PORTAL (public-homepage styled) ==================== -->
+  <section id="student-portal" class="student-portal" hidden>
+    <header class="site-header student-site-header" id="student-header">
+      <div class="nav-wrap">
+        <a class="brand" href="#student-home" data-student-nav="dashboard" aria-label="Lost and Found student home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+          </span>
+          <span class="brand-name">Lost <span class="brand-accent">&amp;</span> Found</span>
+        </a>
+
+        <button class="menu-toggle" id="student-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="student-main-nav">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="student-main-nav" aria-label="Student navigation">
+          <ul class="nav-links">
+            <li><button type="button" class="nav-link student-nav-link active" data-student-nav="dashboard">Home</button></li>
+            <li><button type="button" class="nav-link student-nav-link" data-student-nav="browse">Browse Items</button></li>
+            <li><button type="button" class="nav-link student-nav-link" data-student-nav="notifications">Notifications</button></li>
+            <li><button type="button" class="nav-link student-nav-link" data-student-nav="myreports">My Reports</button></li>
+          </ul>
+          <div class="nav-auth">
+            <div class="nav-notif-wrap" id="s-notif-wrap">
+              <button type="button" class="nav-notif-btn" id="s-notif-btn" aria-label="Notifications" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <span class="nav-notif-badge" id="s-notif-badge" hidden>0</span>
+              </button>
+              <div class="nav-notif-panel" id="s-notif-panel" hidden>
+                <div class="nav-notif-header">
+                  <span class="nav-notif-title">Notifications</span>
+                  <button type="button" class="nav-notif-markall" id="s-notif-markall">Mark all read</button>
+                </div>
+                <div class="nav-notif-list" id="s-notif-list" role="list"></div>
+                <p class="nav-notif-empty" id="s-notif-empty" hidden>No notifications yet.</p>
+              </div>
+            </div>
+
+            <div class="student-profile-wrap" id="s-profile-wrap">
+              <button type="button" class="student-profile-btn" id="s-profile-btn" aria-haspopup="menu" aria-expanded="false">
+                <span class="av student-profile-av" id="s-profile-avatar" aria-hidden="true">ST</span>
+                <span class="student-profile-name" id="s-profile-name">Student</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="student-profile-menu" id="s-profile-menu" role="menu" hidden>
+                <div class="student-profile-menu-head">
+                  <strong id="s-profile-menu-name">Student</strong>
+                  <small id="s-profile-menu-meta"></small>
+                </div>
+                <button type="button" class="student-profile-menu-item" data-student-nav="settings" role="menuitem">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                  Account settings
+                </button>
+                <button type="button" class="student-profile-menu-item" data-student-nav="notifications" role="menuitem">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                  Notifications
+                </button>
+                <div class="student-profile-menu-divider"></div>
+                <button type="button" class="student-profile-menu-item danger" id="s-profile-signout" role="menuitem">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  Sign out
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="student-view" class="student-view" tabindex="-1"></main>
+
+    <footer class="site-footer student-site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">Lost <span class="brand-accent">&amp;</span> Found</p>
+          <p class="footer-copy">Student portal. Report items, browse listings, and reconnect with what matters.</p>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-student-nav="dashboard">Home</button>
+          <button type="button" class="footer-link-btn" data-student-nav="browse">Browse Items</button>
+          <button type="button" class="footer-link-btn" data-student-nav="myreports">My Reports</button>
+          <button type="button" class="footer-link-btn" data-student-nav="settings">Settings</button>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Lost and Found Management System. Demo project.</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== APP PORTAL (admin authenticated) ==================== -->
+  <section id="portal" class="portal" hidden>
+    <header class="site-header student-site-header admin-site-header portal-top">
+      <div class="nav-wrap">
+        <button type="button" class="brand portal-brand admin-brand" id="portal-home-btn" aria-label="Go to administrator home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+          </span>
+          <span class="brand-name">Lost <span class="brand-accent">&amp;</span> Found</span>
+        </button>
+        <nav class="main-nav admin-main-nav" aria-label="Administrator account">
+          <div class="nav-auth admin-nav-auth">
+            <div class="who admin-profile-summary" role="group" aria-label="Administrator profile">
+              <div class="av student-profile-av" id="av" aria-hidden="true"></div>
+              <div class="who-text">
+                <strong id="nm"></strong>
+                <small id="meta"></small>
+              </div>
+              <span class="role-pill" id="role-pill"></span>
+            </div>
+            <div class="portal-notif-wrap nav-notif-wrap" id="portal-notif-wrap" hidden>
+              <button type="button" class="nav-notif-btn" id="portal-notif-btn" aria-label="Notifications" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 0-3.46 0"></path></svg>
+                <span class="nav-notif-badge" id="portal-notif-badge" hidden>0</span>
+              </button>
+              <div class="nav-notif-panel portal-notif-panel" id="portal-notif-panel" hidden>
+                <div class="nav-notif-header">
+                  <span class="nav-notif-title">Notifications</span>
+                  <button type="button" class="nav-notif-markall" id="portal-notif-markall">Mark all read</button>
+                </div>
+                <div class="nav-notif-list" id="portal-notif-list" role="list"></div>
+                <p class="nav-notif-empty" id="portal-notif-empty" hidden>No notifications yet.</p>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <div class="portal-body">
+      <nav class="portal-sidebar admin-sidebar" id="admin-sidebar" aria-label="Administrator navigation" hidden>
+        <div class="admin-sidebar-brand">
+          <span class="admin-sidebar-brand-mark brand-mark small" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+          </span>
+          <div class="admin-sidebar-brand-copy">
+            <span class="admin-sidebar-kicker">Lost &amp; Found</span>
+            <strong>Admin Console</strong>
+          </div>
+        </div>
+        <p class="portal-nav-label">Main Menu</p>
+        <button type="button" class="portal-nav-btn active" data-admin-nav="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-admin-nav="lost-found">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path><path d="M8 7V5h8v2"></path></svg>
+          <span>Lost &amp; Found</span>
+          <span class="admin-nav-badge" data-admin-badge="reports" hidden>0</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-admin-nav="matches">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span>Potential Matches</span>
+          <span class="admin-nav-badge" data-admin-badge="matches" hidden>0</span>
+        </button>
+
+        <p class="portal-nav-label">Management</p>
+        <button type="button" class="portal-nav-btn" data-admin-nav="claims">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Claim Requests</span>
+          <span class="admin-nav-badge" data-admin-badge="claims" hidden>0</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-admin-nav="students">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Student Accounts</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-admin-nav="notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>Notifications</span>
+          <span class="admin-nav-badge" data-admin-badge="notifications" hidden>0</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-admin-nav="analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+          <span>Reports &amp; Analytics</span>
+        </button>
+
+        <p class="portal-nav-label">Account</p>
+        <button type="button" class="portal-nav-btn" data-admin-nav="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </button>
+        <button type="button" class="portal-nav-btn portal-nav-signout" id="admin-nav-signout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Sign Out</span>
+        </button>
+      </nav>
+      <nav class="portal-sidebar" id="portal-sidebar" aria-label="Student navigation">
+        <p class="portal-nav-label">Menu</p>
+        <button type="button" class="portal-nav-btn active" data-student-nav="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-student-nav="browse">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Browse Items</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-student-nav="myreports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>My Reports</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-student-nav="notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>Notifications</span>
+        </button>
+        <button type="button" class="portal-nav-btn" data-student-nav="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Profile</span>
+        </button>
+        <div class="portal-nav-divider"></div>
+        <button type="button" class="portal-nav-btn portal-nav-signout" id="portal-nav-signout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Sign Out</span>
+        </button>
+      </nav>
+      <div class="portal-main-wrap">
+        <main id="view" class="portal-view" tabindex="-1"></main>
+        <footer class="app-footer portal-app-footer">
+          <p>Demo system: reports are stored on this device only. For a real campus deployment, connect this interface to a school-managed database and sign-in service.</p>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="static/js/app.js" defer></script>
+</body>
+</html>
+
+
