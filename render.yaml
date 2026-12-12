@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: lost-and-found-portal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: 'python -c "from db import init_db; init_db()" && gunicorn --bind 0.0.0.0:$PORT server:app'
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
