@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets and environment files
+.flask_secret
+.env
+.env.*
+!.env.example
+
+# Local database files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# User-uploaded files
+uploads/
